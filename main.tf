@@ -37,6 +37,26 @@ resource "hcloud_firewall" "jump" {
     source_ips = ["0.0.0.0/0", "::/0"]
   }
 
+  # LiveKit media (Element Call) on jump-eu-central. The SFU advertises one
+  # IPv4 address, so only that host answers; the rule is on the shared
+  # firewall, so jump-eu-north opens the same ports with nothing listening.
+  # UDP 7882 is the single-port mux for all peers. TCP 7881 is ICE-TCP, the
+  # fallback for clients that cannot use UDP. The signalling port 7880 is
+  # not here: it is bound to the tailnet address only.
+  rule {
+    direction  = "in"
+    protocol   = "udp"
+    port       = "7882"
+    source_ips = ["0.0.0.0/0", "::/0"]
+  }
+
+  rule {
+    direction  = "in"
+    protocol   = "tcp"
+    port       = "7881"
+    source_ips = ["0.0.0.0/0", "::/0"]
+  }
+
   # Tailscale WireGuard
   rule {
     direction  = "in"
