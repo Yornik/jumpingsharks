@@ -5,7 +5,7 @@ This repository creates the public edge of the sharkshere platform with OpenTofu
 ## What this repository does
 
 - It creates two servers: `jump-eu-central` in Nuremberg and `jump-eu-north` in Helsinki.
-- It creates one firewall with five inbound rules: `tcp/22`, `tcp/80`, `tcp/443`, `tcp/2222` and `udp/41641`.
+- It creates one firewall with seven inbound rules: `tcp/22`, `tcp/80`, `tcp/443`, `tcp/2222`, `tcp/7881`, `udp/7882` and `udp/41641`. The 2 LiveKit ports serve the SFU on `jump-eu-central`.
 - It creates the A and AAAA records for `jump.fedishark.eu` and the PTR records for each server.
 - It writes an inventory output that `sharkshere-ansible` reads.
 
