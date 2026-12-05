@@ -28,7 +28,7 @@ flowchart LR
 |---|---|---|
 | `hcloud_server` | 2 | Debian 13, `CX23`, dual-region (NBG1 + HEL1) |
 | `hcloud_firewall.jump` | 1 | inbound rules attached to both jump hosts |
-| Firewall rules | 5 inbound | `tcp/22`, `tcp/80`, `tcp/443`, `tcp/2222` (GitLab SSH), `udp/41641` (Tailscale WireGuard) |
+| Firewall rules | 7 inbound | `tcp/22`, `tcp/80`, `tcp/443`, `tcp/2222` (GitLab SSH), `tcp/7881` (LiveKit ICE-TCP), `udp/7882` (LiveKit media), `udp/41641` (Tailscale WireGuard) |
 | `hcloud_ssh_key` | 2 | injected at server creation |
 | `hcloud_rdns` | 4 | IPv4 + IPv6 PTR per host → `jump.fedishark.eu` |
 | `hcloud_zone_rrset` | 2 | A + AAAA round-robin for `jump.fedishark.eu` |
